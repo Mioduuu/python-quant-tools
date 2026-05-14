@@ -1,45 +1,3 @@
-trades = [
-    {"pair": "EURUSD", "pnl": 250, "duration_min": 45},
-    {"pair": "GBPUSD", "pnl": -30, "duration_min": 120},
-    {"pair": "EURUSD", "pnl": 100, "duration_min": 30},
-    {"pair": "USDJPY", "pnl": -50, "duration_min": 200},
-    {"pair": "EURUSD", "pnl": -70, "duration_min": 15},
-    {"pair": "GBPUSD", "pnl": 90, "duration_min": 80},
-    {"pair": "EURUSD", "pnl": 100, "duration_min": 60},
-    {"pair": "USDJPY", "pnl": -20, "duration_min": 300},
-    {"pair": "GBPUSD", "pnl": 150, "duration_min": 45},
-    {"pair": "EURUSD", "pnl": -40, "duration_min": 90},
-]
-
-def count_pnl(lists):
-
-    pnl = 0
-    
-    for result, value in lists:
-        pnl += value
-    
-    return pnl
-
-def count_winrate(lists):
-
-    win_rate = 0
-    wins = 0
-    losses = 0
-    total = 0
-
-    for result, value in lists:
-        
-        if result == "win":
-            wins += 1
-        
-        else:
-            losses += 1
-    
-    total = wins + losses
-    win_rate = wins/total
-    
-    return win_rate
-
 def total_pnl(results):
     
     total = 0
@@ -221,7 +179,7 @@ def print_report(trades):
     print("Per pair breakdown")
     print("_______________")
 
-    for pair in ["EURUSD", "GBPUSD", "USDJPY"]:
+    for pair in pnl_per_pair(trades):
         d = stats_for_pair(trades, pair)
         print(f"{pair}:  {d['count']} trades, PnL {d["total_pnl"]}, Win rate {d['win_rate']*100:.2f}%, Avg dur {d['avg_duration']:.2f} min")
 
@@ -236,4 +194,19 @@ def print_report(trades):
         print(f'{i}. {trade['pair']}, {trade["pnl"]} USD, {trade["duration_min"]} min')
         i += 1
 
-print_report(trades)
+
+if __name__ == "__main__":
+    sample_trades = [
+    {"pair": "EURUSD", "pnl": 250, "duration_min": 45},
+    {"pair": "GBPUSD", "pnl": -30, "duration_min": 120},
+    {"pair": "EURUSD", "pnl": 100, "duration_min": 30},
+    {"pair": "USDJPY", "pnl": -50, "duration_min": 200},
+    {"pair": "EURUSD", "pnl": -70, "duration_min": 15},
+    {"pair": "GBPUSD", "pnl": 90, "duration_min": 80},
+    {"pair": "EURUSD", "pnl": 100, "duration_min": 60},
+    {"pair": "USDJPY", "pnl": -20, "duration_min": 300},
+    {"pair": "GBPUSD", "pnl": 150, "duration_min": 45},
+    {"pair": "EURUSD", "pnl": -40, "duration_min": 90},
+    ]
+    print_report(sample_trades)
+    
