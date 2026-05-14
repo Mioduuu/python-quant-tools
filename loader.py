@@ -33,11 +33,10 @@ def resample_ohlcv(df, interval):
 
     return df_interval
 
-
-data = load_dataframe_csv(path)
-data_daily = resample_ohlcv(data, '1D')
-
-print(data_daily.head())
-print(f"Total rows: {len(data_daily)}")
-print(f"Rows with any NaN: {data_daily.isna().any(axis=1).sum()}")
-print(data_daily.tail(10))   # ostatnie 10 wierszy
+if __name__ == "__main__":
+    path = "/Users/macbookair/Downloads/indices/DE30_EUR_1m_4y.csv"
+    data = load_dataframe_csv(path)
+    print(data.head())
+    print(f"Total rows: {len(data)}")
+    data_daily = resample_ohlcv(data, '1D')
+    print(data_daily.tail())
